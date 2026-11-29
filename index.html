@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ed8735">
+
+    <title>MyBudget</title>
+    <meta name="description" content="Личный финансовый помощник MyBudget">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="app" id="app">
+
+        <!-- Боковая панель -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <span class="logo-icon">M</span>
+                <span>MyBudget</span>
+            </div>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-page="home">
+                    <span>⌂</span>
+                    <span>Главная</span>
+                </button>
+
+                <button class="nav-item" data-page="operations">
+                    <span>↔</span>
+                    <span>Операции</span>
+                </button>
+
+                <button class="nav-item" data-page="budget">
+                    <span>◷</span>
+                    <span>Бюджет</span>
+                </button>
+
+                <button class="nav-item" data-page="debts">
+                    <span>▤</span>
+                    <span>Долги</span>
+                </button>
+
+                <button class="nav-item" data-page="more">
+                    <span>⚙</span>
+                    <span>Ещё</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                MyBudget · Personal Finance
+            </div>
+        </aside>
+
+        <!-- Основная область -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="page-heading">
+                    <h1 id="page-title">Главная</h1>
+                    <p id="page-subtitle">
+                        Твоя финансовая картина на сегодня
+                    </p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="current-month" id="current-month">
+                        Ноябрь 2026
+                    </span>
+
+                    <button class="theme-toggle" id="theme-toggle"
+                            aria-label="Переключить тему">
+                        ◐
+                    </button>
+                </div>
+            </header>
+
+            <!-- Главная -->
+            <section class="page active" id="page-home">
+                <div class="dashboard-grid">
+
+                    <article class="card capital-card">
+                        <span class="card-label">Чистый капитал</span>
+                        <h2 id="net-capital">12 450 ₴</h2>
+                        <p>Все деньги за вычетом задолженностей</p>
+                    </article>
+
+                    <article class="card accounts-card">
+                        <div class="card-header">
+                            <h2>Мои счета</h2>
+                            <span class="currency-label">UAH</span>
+                        </div>
+
+                        <div class="account-item">
+                            <span>Monobank</span>
+                            <strong>6 450 ₴</strong>
+                        </div>
+
+                        <div class="account-item">
+                            <span>Наличные</span>
+                            <strong>2 500 ₴</strong>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="statistics-grid">
+
+                    <article class="card statistic-card">
+                        <span class="card-label">Можно потратить</span>
+                        <strong>2 350 ₴</strong>
+                        <small>После обязательных расходов</small>
+                    </article>
+
+                    <article class="card statistic-card">
+                        <span class="card-label">Доходы за месяц</span>
+                        <strong class="positive">10 600 ₴</strong>
+                        <small>Все поступления</small>
+                    </article>
+
+                    <article class="card statistic-card">
+                        <span class="card-label">Расходы за месяц</span>
+                        <strong>5 850 ₴</strong>
+                        <small>Без внутренних переводов</small>
+                    </article>
+
+                    <article class="card statistic-card">
+                        <span class="card-label">Доступно для инвестиций</span>
+                        <strong>0 ₴</strong>
+                        <small>Сначала закрываем долги</small>
+                    </article>
+
+                </div>
+
+                <div class="dashboard-bottom">
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h2>Бюджет на месяц</h2>
+                            <button class="text-button" data-page="budget">
+                                Весь бюджет →
+                            </button>
+                        </div>
+
+                        <div class="budget-list" id="dashboard-budget">
+                            <!-- Бюджет будет добавлен через JavaScript -->
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h2>Последние операции</h2>
+                            <button class="text-button" data-page="operations">
+                                Все →
+                            </button>
+                        </div>
+
+                        <div class="transactions-list" id="recent-transactions">
+                            <!-- Операции будут добавлены через JavaScript -->
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Операции -->
+            <section class="page" id="page-operations">
+                <div class="section-header">
+                    <div>
+                        <h2>История операций</h2>
+                        <p>Все движения денег в одном месте</p>
+                    </div>
+
+                    <button class="primary-button" id="add-operation">
+                        + Добавить операцию
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="transactions-list" id="all-transactions">
+                        <!-- Список операций -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Бюджет -->
+            <section class="page" id="page-budget">
+                <div class="section-header">
+                    <div>
+                        <h2>Бюджет на месяц</h2>
+                        <p>Планирование и контроль расходов</p>
+                    </div>
+
+                    <button class="secondary-button" id="edit-budget">
+                        Настроить лимиты
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="budget-list" id="full-budget">
+                        <!-- Категории и лимиты -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Долги -->
+            <section class="page" id="page-debts">
+                <div class="section-header">
+                    <div>
+                        <h2>Мои долги</h2>
+                        <p>Контроль задолженностей и погашений</p>
+                    </div>
+
+                    <button class="primary-button" id="add-debt">
+                        + Добавить долг
+                    </button>
+                </div>
+
+                <div class="card" id="debts-list">
+                    <!-- Список долгов -->
+                </div>
+            </section>
+
+            <!-- Ещё -->
+            <section class="page" id="page-more">
+                <div class="section-header">
+                    <div>
+                        <h2>Дополнительно</h2>
+                        <p>Счета, категории и настройки приложения</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+
+                    <article class="card">
+                        <h2>Счета</h2>
+                        <div id="accounts-list"></div>
+                    </article>
+
+                    <article class="card">
+                        <h2>Внешний вид</h2>
+
+                        <div class="setting-item">
+                            <label for="theme-select">Тема оформления</label>
+                            <select id="theme-select">
+                                <option value="auto">Авто</option>
+                                <option value="light">Светлая</option>
+                                <option value="dark">Тёмная</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <span>Акцентный цвет</span>
+                            <span>Оранжевый</span>
+                        </div>
+
+                        <div class="setting-item">
+                            <span>Плотность интерфейса</span>
+                            <span>Минимальная</span>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <h2>Категории</h2>
+                        <div id="categories-list"></div>
+                    </article>
+
+                    <article class="card">
+                        <h2>Данные</h2>
+                        <p>Экспорт и резервное копирование</p>
+                    </article>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Нижняя навигация для телефона -->
+        <nav class="mobile-navigation">
+            <button class="nav-item active" data-page="home">
+                <span>⌂</span>
+                <small>Главная</small>
+            </button>
+
+            <button class="nav-item" data-page="operations">
+                <span>↔</span>
+                <small>Операции</small>
+            </button>
+
+            <button class="nav-item" data-page="budget">
+                <span>◷</span>
+                <small>Бюджет</small>
+            </button>
+
+            <button class="nav-item" data-page="debts">
+                <span>▤</span>
+                <small>Долги</small>
+            </button>
+
+            <button class="nav-item" data-page="more">
+                <span>⚙</span>
+                <small>Ещё</small>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
