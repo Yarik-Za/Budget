@@ -66,9 +66,27 @@
                 </div>
 
                 <div class="topbar-actions">
-                    <span class="current-month" id="current-month">
-                        Ноябрь 2026
-                    </span>
+                    <div class="month-selector">
+                            <button
+                                    class="month-button"
+                                            id="prev-month"
+                                                    type="button"
+                                                            aria-label="Предыдущий месяц">
+                                                                    ‹
+                                                                        </button>
+
+                                                                            <span class="current-month" id="current-month">
+                                                                                    Декабрь 2026
+                                                                                        </span>
+
+                                                                                            <button
+                                                                                                    class="month-button"
+                                                                                                            id="next-month"
+                                                                                                                    type="button"
+                                                                                                                            aria-label="Следующий месяц">
+                                                                                                                                    ›
+                                                                                                                                        </button>
+                                                                                                                                        </div>
 
                     <button class="theme-toggle" id="theme-toggle"
                             aria-label="Переключить тему">
@@ -289,7 +307,7 @@
                 <small>Операции</small>
             </button>
 
-            <button class="nav-item" data-page="budget">
+  <          <button class="nav-item" data-page="budget">
                 <span>◷</span>
                 <small>Бюджет</small>
             </button>
